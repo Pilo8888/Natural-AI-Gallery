@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Natural AI Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="badge">✦ AI-powered photo search</p>
+    <h1>Natural AI Gallery</h1>
+    <p class="sub">Describe a scene in your own words. The AI finds free photos that match.</p>
+
+    <form id="searchForm" class="prompt">
+      <input id="promptInput" type="text" autocomplete="off" maxlength="200"
+             placeholder="Describe the scene you want to see…" aria-label="Describe a scene">
+      <button type="submit" id="searchBtn">Search</button>
+    </form>
+
+    <div id="chips" class="chips" aria-label="Categories"></div>
+    <p id="status" class="status" aria-live="polite"></p>
+  </header>
+
+  <main>
+    <section id="setup" class="setup" hidden>
+      <h2>One step left: add your free keys</h2>
+      <p>Open <code>app.js</code> and paste your keys into the two lines at the top.</p>
+      <ul>
+        <li><strong>Pixabay key</strong> (photos): <a href="https://pixabay.com/api/docs/" target="_blank" rel="noopener">pixabay.com/api/docs</a> (log in and the key appears on that page)</li>
+        <li><strong>OpenRouter key</strong> (AI): <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a></li>
+      </ul>
+      <p>The gallery works with only the Pixabay key. The AI features switch on when the OpenRouter key is added.</p>
+    </section>
+
+    <div id="grid" class="grid"></div>
+    <button id="moreBtn" class="more" type="button" hidden>Load more</button>
+  </main>
+
+  <footer>
+    Photos provided by <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a>
+    · AI answers come from free models on OpenRouter and may be wrong
+  </footer>
+
+  <dialog id="viewer" class="viewer">
+    <button id="closeBtn" class="close" type="button" aria-label="Close">×</button>
+    <div class="viewer-body">
+      <div class="photo-side">
+        <img id="viewerImg" alt="">
+        <p class="credit">
+          Photo by <a id="creditLink" target="_blank" rel="noopener"></a> on
+          <a id="sourceLink" target="_blank" rel="noopener">Pixabay</a>
+          · <a id="downloadLink" target="_blank" rel="noopener">Open full size</a>
+        </p>
+      </div>
+
+      <div class="chat-side">
+        <h2>✦ Ask AI about this photo</h2>
+        <div id="chatLog" class="chat-log" aria-live="polite"></div>
+        <div id="suggestions" class="suggestions"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" autocomplete="off" maxlength="300"
+                 placeholder="Ask a question…" aria-label="Ask about this photo">
+          <button type="submit" id="chatBtn">Ask</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
